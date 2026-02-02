@@ -1,0 +1,403 @@
+/* ========================================
+   DECORATIONS DE NOËL - christmas.css
+   Arbre de Noël + Père Noël sur traîneau
+   ======================================== */
+
+/* Container des décorations de Noël */
+.christmas-decorations {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* ========================================
+   ARBRE DE NOËL LUMINEUX
+   ======================================== */
+
+.christmas-tree-container {
+    position: absolute;
+    bottom: 0;
+    left: 50px;
+    transform: scale(0.8);
+    animation: tree-sway 6s ease-in-out infinite;
+}
+
+@keyframes tree-sway {
+    0%, 100% { transform: scale(0.8) rotate(-2deg); }
+    50% { transform: scale(0.8) rotate(2deg); }
+}
+
+/* Tronc de l'arbre */
+.tree-trunk {
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(180deg, #5d4037 0%, #3e2723 100%);
+    margin: 0 auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Parties de l'arbre (triangles verts) */
+.tree-part {
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 120px solid #2e7d32;
+    position: relative;
+    margin: -30px auto 0;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+.tree-part:nth-child(1) {
+    border-left-width: 60px;
+    border-right-width: 60px;
+    border-bottom-width: 80px;
+    border-bottom-color: #388e3c;
+}
+
+.tree-part:nth-child(2) {
+    border-left-width: 80px;
+    border-right-width: 80px;
+    border-bottom-width: 100px;
+    border-bottom-color: #2e7d32;
+}
+
+.tree-part:nth-child(3) {
+    border-left-width: 100px;
+    border-right-width: 100px;
+    border-bottom-width: 120px;
+    border-bottom-color: #1b5e20;
+}
+
+/* Étoile au sommet */
+.tree-star {
+    position: absolute;
+    top: -280px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 3rem;
+    animation: star-twinkle 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px #ffd700);
+}
+
+@keyframes star-twinkle {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1) rotate(0deg); 
+        opacity: 1;
+    }
+    50% { 
+        transform: translateX(-50%) scale(1.2) rotate(180deg); 
+        opacity: 0.8;
+    }
+}
+
+/* Lumières sur l'arbre */
+.tree-lights {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.light {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    animation: light-blink 1.5s ease-in-out infinite;
+}
+
+.light:nth-child(1) { top: 20%; left: 45%; background: #ff1744; animation-delay: 0s; }
+.light:nth-child(2) { top: 25%; left: 60%; background: #ffeb3b; animation-delay: 0.3s; }
+.light:nth-child(3) { top: 30%; left: 35%; background: #2196f3; animation-delay: 0.6s; }
+.light:nth-child(4) { top: 40%; left: 55%; background: #ff1744; animation-delay: 0.9s; }
+.light:nth-child(5) { top: 45%; left: 40%; background: #4caf50; animation-delay: 1.2s; }
+.light:nth-child(6) { top: 50%; left: 65%; background: #ffeb3b; animation-delay: 0.2s; }
+.light:nth-child(7) { top: 60%; left: 30%; background: #2196f3; animation-delay: 0.5s; }
+.light:nth-child(8) { top: 65%; left: 70%; background: #ff1744; animation-delay: 0.8s; }
+.light:nth-child(9) { top: 70%; left: 45%; background: #4caf50; animation-delay: 1.1s; }
+.light:nth-child(10) { top: 75%; left: 55%; background: #ffeb3b; animation-delay: 0.4s; }
+
+@keyframes light-blink {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1); 
+        box-shadow: 0 0 20px currentColor;
+    }
+    50% { 
+        opacity: 0.3; 
+        transform: scale(0.8); 
+        box-shadow: 0 0 5px currentColor;
+    }
+}
+
+/* Boules de Noël */
+.ornament {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    animation: ornament-swing 4s ease-in-out infinite;
+}
+
+.ornament:nth-child(11) { top: 30%; left: 50%; background: linear-gradient(135deg, #e91e63, #f06292); animation-delay: 0s; }
+.ornament:nth-child(12) { top: 45%; left: 48%; background: linear-gradient(135deg, #2196f3, #64b5f6); animation-delay: 0.5s; }
+.ornament:nth-child(13) { top: 60%; left: 52%; background: linear-gradient(135deg, #ffc107, #ffeb3b); animation-delay: 1s; }
+
+@keyframes ornament-swing {
+    0%, 100% { transform: translateX(-5px) rotate(-5deg); }
+    50% { transform: translateX(5px) rotate(5deg); }
+}
+
+/* ========================================
+   PÈRE NOËL SUR SON TRAÎNEAU
+   ======================================== */
+
+.santa-container {
+    position: absolute;
+    top: 15%;
+    right: -400px;
+    animation: santa-fly 25s linear infinite;
+    transform: scale(0.8);
+}
+
+@keyframes santa-fly {
+    0% { 
+        right: -400px; 
+        top: 15%; 
+    }
+    25% { 
+        right: 25%; 
+        top: 10%; 
+    }
+    50% { 
+        right: 50%; 
+        top: 20%; 
+    }
+    75% { 
+        right: 75%; 
+        top: 12%; 
+    }
+    100% { 
+        right: 120%; 
+        top: 18%; 
+    }
+}
+
+/* Traîneau */
+.sleigh {
+    position: relative;
+    width: 150px;
+    height: 80px;
+}
+
+.sleigh-body {
+    width: 150px;
+    height: 50px;
+    background: linear-gradient(180deg, #c62828 0%, #b71c1c 100%);
+    border-radius: 20px 20px 40px 40px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(198, 40, 40, 0.6);
+    border: 3px solid #ffd700;
+}
+
+.sleigh-body::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    right: 10px;
+    height: 20px;
+    background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.sleigh-runner {
+    position: absolute;
+    bottom: -15px;
+    width: 140px;
+    height: 10px;
+    background: linear-gradient(90deg, #424242, #616161);
+    border-radius: 50px;
+    left: 5px;
+}
+
+/* Père Noël */
+.santa {
+    position: absolute;
+    top: -60px;
+    left: 40px;
+    font-size: 3.5rem;
+    animation: santa-wave 2s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes santa-wave {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+}
+
+/* Sac de cadeaux */
+.gift-bag {
+    position: absolute;
+    top: -40px;
+    right: 30px;
+    font-size: 2rem;
+    animation: bag-bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bag-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Rennes */
+.reindeer {
+    position: absolute;
+    top: -50px;
+    left: -180px;
+    font-size: 2.5rem;
+    animation: reindeer-run 1s ease-in-out infinite;
+}
+
+.reindeer:nth-child(2) {
+    left: -220px;
+    top: -45px;
+    animation-delay: 0.2s;
+}
+
+.reindeer:nth-child(3) {
+    left: -260px;
+    top: -50px;
+    animation-delay: 0.4s;
+}
+
+@keyframes reindeer-run {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Traînée magique derrière le traîneau */
+.magic-trail {
+    position: absolute;
+    top: 50%;
+    left: -50px;
+    width: 150px;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 215, 0, 0.8), 
+        rgba(255, 255, 255, 0.6), 
+        transparent
+    );
+    border-radius: 50%;
+    animation: trail-shimmer 1s ease-in-out infinite;
+}
+
+@keyframes trail-shimmer {
+    0%, 100% { opacity: 0.6; transform: scaleX(1); }
+    50% { opacity: 1; transform: scaleX(1.2); }
+}
+
+/* Étoiles scintillantes */
+.star-sparkle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkle-float 3s ease-in-out infinite;
+}
+
+.star-sparkle:nth-child(1) { top: -20px; left: -30px; animation-delay: 0s; }
+.star-sparkle:nth-child(2) { top: -10px; left: -60px; animation-delay: 0.5s; }
+.star-sparkle:nth-child(3) { top: -30px; left: -90px; animation-delay: 1s; }
+
+@keyframes sparkle-float {
+    0%, 100% { 
+        transform: translateY(0) scale(1) rotate(0deg); 
+        opacity: 1; 
+    }
+    50% { 
+        transform: translateY(-15px) scale(1.2) rotate(180deg); 
+        opacity: 0.6; 
+    }
+}
+
+/* ========================================
+   FLOCONS DE NEIGE
+   ======================================== */
+
+.snowflakes {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 1.5rem;
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) translateX(100px) rotate(360deg);
+        opacity: 0.3;
+    }
+}
+
+/* Génération de 20 flocons avec positions et durées aléatoires */
+.snowflake:nth-child(1) { left: 5%; animation-duration: 10s; animation-delay: 0s; }
+.snowflake:nth-child(2) { left: 15%; animation-duration: 12s; animation-delay: 1s; }
+.snowflake:nth-child(3) { left: 25%; animation-duration: 8s; animation-delay: 2s; }
+.snowflake:nth-child(4) { left: 35%; animation-duration: 14s; animation-delay: 0.5s; }
+.snowflake:nth-child(5) { left: 45%; animation-duration: 11s; animation-delay: 1.5s; }
+.snowflake:nth-child(6) { left: 55%; animation-duration: 9s; animation-delay: 3s; }
+.snowflake:nth-child(7) { left: 65%; animation-duration: 13s; animation-delay: 2.5s; }
+.snowflake:nth-child(8) { left: 75%; animation-duration: 10s; animation-delay: 1s; }
+.snowflake:nth-child(9) { left: 85%; animation-duration: 12s; animation-delay: 0s; }
+.snowflake:nth-child(10) { left: 95%; animation-duration: 11s; animation-delay: 2s; }
+.snowflake:nth-child(11) { left: 10%; animation-duration: 9s; animation-delay: 3s; font-size: 1rem; }
+.snowflake:nth-child(12) { left: 20%; animation-duration: 13s; animation-delay: 1s; font-size: 2rem; }
+.snowflake:nth-child(13) { left: 30%; animation-duration: 10s; animation-delay: 2s; font-size: 1.2rem; }
+.snowflake:nth-child(14) { left: 40%; animation-duration: 12s; animation-delay: 0.5s; }
+.snowflake:nth-child(15) { left: 50%; animation-duration: 11s; animation-delay: 1.5s; font-size: 1.8rem; }
+.snowflake:nth-child(16) { left: 60%; animation-duration: 14s; animation-delay: 3s; }
+.snowflake:nth-child(17) { left: 70%; animation-duration: 9s; animation-delay: 2.5s; font-size: 1.3rem; }
+.snowflake:nth-child(18) { left: 80%; animation-duration: 10s; animation-delay: 1s; }
+.snowflake:nth-child(19) { left: 90%; animation-duration: 13s; animation-delay: 0s; font-size: 1.6rem; }
+.snowflake:nth-child(20) { left: 95%; animation-duration: 11s; animation-delay: 2s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .christmas-tree-container {
+        transform: scale(0.5);
+        left: 10px;
+    }
+    
+    .santa-container {
+        transform: scale(0.5);
+    }
+    
+    .snowflake {
+        font-size: 1rem;
+    }
+}
